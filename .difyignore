@@ -187,3 +187,6 @@ GUIDE.md
 
 # Local secrets
 .env.*
+
+# Repo docs (screenshots for reviewers), not needed at runtime
+docs/
