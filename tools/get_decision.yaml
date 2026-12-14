@@ -5,8 +5,8 @@ identity:
     en_US: Get Decision
 description:
   human:
-    en_US: "Read a decision's status, outcome and vote breakdown."
-  llm: "Use to check back on a decision you or someone else opened: returns its status (draft, active, decided, stalled, cancelled, rejected, ...), the outcome once people have decided, and the vote breakdown. An active decision has no outcome yet; do not act on it until the status is decided."
+    en_US: "Read a decision's status, the option people chose and the vote breakdown."
+  llm: "Use to check back on a decision you or someone else opened. The text names its status and, once people have decided, the option they chose with its vote count, e.g. 'Decided: Submit this week (1 to 0)'. In the JSON, outcome_option_id is the chosen option and vote_breakdown has the votes per option; outcome is NOT the chosen option: it is the 30-day outcome review verdict (how the decision worked out) and is null until someone reviews it. An active decision has no chosen option yet; do not act on it until the status is decided."
 parameters:
   - name: decision_id
     type: string

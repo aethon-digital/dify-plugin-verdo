@@ -204,8 +204,8 @@ def test_each_tool_calls_the_right_route(http, tool_cls, params, reply, method, 
 
 
 def test_summaries(http):
-    http.return_value = FakeResponse(200, {"decision": {"decision_id": "d1", "status": "decided", "outcome": "Approve"}})
-    assert invoke(GetDecisionTool, {"decision_id": "d1"})[0] == ["Decision d1 is decided: Approve"]
+    http.return_value = FakeResponse(200, {"decision": {"decision_id": "d1", "status": "active"}})
+    assert invoke(GetDecisionTool, {"decision_id": "d1"})[0] == ["Decision d1 is active."]
     http.return_value = FakeResponse(200, {"decisions": [{}, {}], "execution_authorized": False})
     assert "not approval to act" in invoke(SearchPastDecisionsTool, {"query": "q"})[0][0]
     http.return_value = FakeResponse(200, {"id": "d1", "changed": True, "votes_voided": 2})
@@ -213,6 +213,53 @@ def test_summaries(http):
     http.return_value = FakeResponse(200, {"id": "d1", "status": "cancelled"})
     assert invoke(CancelDecisionTool, {"decision_id": "d1"})[0] == ["Decision d1 is now cancelled. Cancelling decides nothing."]
     assert call(http, 3)[3]["json"] == {}
+
+
+# ── get_decision: name the winning option ───────────────────────────────────
+
+DECIDED = {
+    "decision_id": "d1",
+    "status": "decided",
+    "outcome": None,
+    "outcome_option_id": "opt-2",
+    "vote_breakdown": [{"option": "Wait a week", "votes": 0}, {"option": "Submit this week", "votes": 1}],
+}
+
+
+def test_get_decided_names_the_winner_with_the_vote_count(http):
+    http.side_effect = [
+        FakeResponse(200, {"decision": DECIDED}),
+        FakeResponse(200, {"precedent": {"id": "d1", "winner": "Submit this week", "vote_counts": []}}),
+    ]
+    texts, jsons = invoke(GetDecisionTool, {"decision_id": "d1"})
+    assert texts == ["Decision d1. Decided: Submit this week (1 to 0)."]
+    assert jsons == [DECIDED]  # the JSON message is the decision, unchanged
+    assert call(http, 1)[1:3] == ("GET", BASE + "/zapier/decisions/d1/precedent")
+
+
+def test_get_labels_outcome_as_the_review_not_the_winner(http):
+    reviewed = {**DECIDED, "outcome": "worked"}
+    http.side_effect = [
+        FakeResponse(200, {"decision": reviewed}),
+        FakeResponse(200, {"precedent": {"winner": "Submit this week"}}),
+    ]
+    text = invoke(GetDecisionTool, {"decision_id": "d1"})[0][0]
+    assert text.startswith("Decision d1. Decided: Submit this week (1 to 0).")
+    assert "30-day outcome review: worked" in text
+    assert "not which option won" in text
+
+
+def test_get_still_answers_when_the_winner_lookup_fails(http):
+    http.side_effect = [FakeResponse(200, {"decision": DECIDED}), FakeResponse(404, {"error": "not_found"})]
+    texts, jsons = invoke(GetDecisionTool, {"decision_id": "d1"})
+    assert texts == ["Decision d1 is decided. The winning option's name is not available; its ID is outcome_option_id (opt-2)."]
+    assert jsons == [DECIDED]
+
+
+def test_get_without_a_chosen_option_makes_one_request(http):
+    http.return_value = FakeResponse(200, {"decision": {"decision_id": "d1", "status": "active", "outcome_option_id": None}})
+    assert invoke(GetDecisionTool, {"decision_id": "d1"})[0] == ["Decision d1 is active."]
+    assert http.call_count == 1
 
 
 def test_list_rejects_unknown_status_and_edit_needs_a_change(http):

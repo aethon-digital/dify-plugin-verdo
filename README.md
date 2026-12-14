@@ -28,7 +28,7 @@ Add the tools to an Agent app, a Chatflow or a Workflow. A typical agent prompt:
 | Tool | What it does |
 |---|---|
 | **Create Decision** (`create_decision`) | Opens a decision: a question (at most 140 characters) and 2 to 10 options, with an optional deadline in hours (1 to 720, default 48), participants' email addresses, a Slack channel, tags and an idempotency key. Returns the decision's ID and link straight away; it never waits for or makes the decision. Every decision it opens is marked as created by `dify`. |
-| **Get Decision** (`get_decision`) | Reads a decision's status, outcome and vote breakdown. This is how an agent checks back. |
+| **Get Decision** (`get_decision`) | Reads a decision's status, the option people chose with its vote count (e.g. "Decided: Submit this week (1 to 0)") and the vote breakdown. This is how an agent checks back. The JSON field `outcome` is the 30-day outcome review verdict, not the chosen option. |
 | **List Decisions** (`list_decisions`) | Lists up to 25 of the workspace's decisions, newest first, filtered by title text, status, tags or creator. |
 | **Search Past Decisions** (`search_past_decisions`) | Finds decided decisions on a similar question. A past decision is a record for reference, never approval to act now: every result has `execution_authorized: false`. |
 | **Edit Decision** (`edit_decision`) | Changes the question, description or options of a draft or active decision this API key created. A content change clears the votes cast so far. |
