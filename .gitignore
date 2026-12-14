@@ -177,3 +177,7 @@ cython_debug/
 # Local packages and validation output
 *.difypkg
 verdo-validation/
+
+# Local secrets (the Dify remote-debug key lives in .env)
+.env.*
+!.env.example

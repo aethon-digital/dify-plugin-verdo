@@ -184,3 +184,6 @@ pyproject.toml
 LICENSE.txt
 .env.example
 GUIDE.md
+
+# Local secrets
+.env.*
