@@ -47,7 +47,7 @@ If Create Decision reports that a decision **was created, but nobody was notifie
 - Timeout: 15 seconds per request.
 - The plugin runs no code from users, reads no files and calls no other URLs.
 
-It works the same on Dify Cloud and self-hosted Dify Community Edition.
+Nothing in the plugin depends on where Dify runs, so Dify Cloud and self-hosted Community Edition behave the same as long as the instance can reach `verdo.ink` over HTTPS.
 
 ## Privacy
 
