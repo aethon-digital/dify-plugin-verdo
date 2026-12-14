@@ -1,0 +1,22 @@
+identity:
+  name: get_decision
+  author: aethon-digital
+  label:
+    en_US: Get Decision
+description:
+  human:
+    en_US: "Read a decision's status, outcome and vote breakdown."
+  llm: "Use to check back on a decision you or someone else opened: returns its status (draft, active, decided, stalled, cancelled, rejected, ...), the outcome once people have decided, and the vote breakdown. An active decision has no outcome yet; do not act on it until the status is decided."
+parameters:
+  - name: decision_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Decision ID
+    human_description:
+      en_US: "The decision's ID, e.g. 3f1e2d4c-5b6a-4789-8a1b-2c3d4e5f6a7b."
+    llm_description: "The decision's ID: the id that create_decision returned or the decision_id from list_decisions."
+extra:
+  python:
+    source: tools/get_decision.py

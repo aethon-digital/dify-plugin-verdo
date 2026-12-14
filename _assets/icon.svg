@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Verdo">
+  <title>Verdo</title>
+  <rect width="512" height="512" rx="112" fill="#3B2FC9"/>
+  <path d="M152 164 L256 334 L360 164" fill="none" stroke="#FFFFFF" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 404 H306" fill="none" stroke="#FFB020" stroke-width="34" stroke-linecap="round"/>
+</svg>

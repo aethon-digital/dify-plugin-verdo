@@ -1,0 +1,33 @@
+version: 0.0.1
+type: plugin
+author: aethon-digital
+name: verdo
+label:
+  en_US: Verdo
+description:
+  en_US: "Route decisions from your agents to the right people in Slack or Teams, and get back a recorded outcome. Agents propose; people decide."
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/verdo.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-14T14:20:46+04:00
+privacy: PRIVACY.md
+repo: https://github.com/aethon-digital/dify-plugin-verdo
+contact: alex@verdo.ink
+network:
+  domains:
+    - verdo.ink
+verified: false

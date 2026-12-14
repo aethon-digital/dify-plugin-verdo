@@ -1,0 +1,90 @@
+identity:
+  name: create_decision
+  author: aethon-digital
+  label:
+    en_US: Create Decision
+description:
+  human:
+    en_US: "Open a team decision with a question and 2 to 10 options. People decide in Verdo."
+  llm: "Use when a person or team must make the call. This opens a decision and returns its ID immediately; it does not wait for the result and never decides. Check later with get_decision. Before opening a new one, you can look for a similar past decision with search_past_decisions."
+parameters:
+  - name: question
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Question
+    human_description:
+      en_US: "The question to decide, at most 140 characters. Example: Approve the Q1 vendor contract?"
+    llm_description: "The question people will decide, at most 140 characters, e.g. 'Approve the Q1 vendor contract?'."
+  - name: options
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Options
+    human_description:
+      en_US: "2 to 10 answers, one per line or separated by commas. Example: Approve, Reject, Defer"
+    llm_description: "2 to 10 answers to choose between, one per line (or comma-separated if no answer contains a comma), e.g. 'Approve\nReject\nDefer'."
+  - name: deadline_hours
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Deadline (hours)
+    human_description:
+      en_US: "Hours until voting closes, 1 to 720. Verdo's default is 48."
+    llm_description: "Hours until voting closes, a whole number from 1 to 720. Omit to use Verdo's default of 48."
+  - name: participants
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Participants
+    human_description:
+      en_US: "Email addresses to invite, separated by commas. Example: sarah@example.com"
+    llm_description: "Email addresses of the people who should decide, comma-separated. Omit when posting to a Slack channel or when a routing rule assigns an approver."
+  - name: idempotency_key
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Idempotency key
+    human_description:
+      en_US: "Retry safety key, at most 128 characters. Example: purchase-req-1042"
+    llm_description: "A stable key for this request, e.g. 'purchase-req-1042'. While the decision this key created is open, sending the same key again returns that decision instead of opening a duplicate. Use it whenever you might retry."
+  - name: authority_mode
+    type: select
+    required: false
+    form: form
+    default: majority
+    label:
+      en_US: Authority mode
+    human_description:
+      en_US: "How the decision closes."
+    options:
+      - value: majority
+        label:
+          en_US: Majority
+      - value: consensus
+        label:
+          en_US: Consensus
+  - name: channel_id
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Slack channel ID
+    human_description:
+      en_US: "Post the vote in this Slack channel, e.g. C0123456789. In Slack, open the channel, click its name, and copy the Channel ID at the bottom of the About tab. Verdo's Slack app must be in the channel."
+  - name: tags
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Tags
+    human_description:
+      en_US: "Labels, comma-separated, e.g. finance, ops. A workspace routing rule that matches a tag assigns its approver."
+extra:
+  python:
+    source: tools/create_decision.py

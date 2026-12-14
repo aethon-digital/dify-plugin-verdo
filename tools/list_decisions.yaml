@@ -1,0 +1,49 @@
+identity:
+  name: list_decisions
+  author: aethon-digital
+  label:
+    en_US: List Decisions
+description:
+  human:
+    en_US: "List up to 25 of the workspace's decisions, newest first, filtered by text, status, tags or creator."
+  llm: "Use to find decisions in the workspace, for example open ones or ones you created. Returns at most 25, newest first; narrow with the filters when you need an older one."
+parameters:
+  - name: query
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Search text
+    human_description:
+      en_US: "Words from the decision's title, e.g. vendor contract."
+    llm_description: "Words from the decision's title, e.g. 'vendor contract'."
+  - name: status
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Status
+    human_description:
+      en_US: "Comma-separated statuses, e.g. active, decided."
+    llm_description: "Only decisions in these statuses, comma-separated. Allowed: draft, active, decided, implemented, stalled, superseded, reversed, cancelled, rejected."
+  - name: tags
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Tags
+    human_description:
+      en_US: "Only decisions with any of these tags, comma-separated, e.g. finance."
+    llm_description: "Only decisions with any of these tags, comma-separated, e.g. 'finance'."
+  - name: source_agent
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Created by
+    human_description:
+      en_US: "Only decisions created by this integration or agent, e.g. dify."
+    llm_description: "Only decisions created by this integration or agent name, e.g. 'dify' for decisions this plugin opened."
+extra:
+  python:
+    source: tools/list_decisions.py

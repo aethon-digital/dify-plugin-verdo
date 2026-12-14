@@ -1,0 +1,31 @@
+identity:
+  name: cancel_decision
+  author: aethon-digital
+  label:
+    en_US: Cancel Decision
+description:
+  human:
+    en_US: "Cancel a draft or active decision that this API key created. Cancelling decides nothing."
+  llm: "Use only to cancel a decision this API key opened that is no longer needed, for example a duplicate or a request the user dropped. Cancelling decides nothing and records no outcome; it cannot be used to choose an option. Works on draft or active decisions only."
+parameters:
+  - name: decision_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Decision ID
+    human_description:
+      en_US: "The decision's ID, e.g. 3f1e2d4c-5b6a-4789-8a1b-2c3d4e5f6a7b."
+    llm_description: "The ID of the decision to cancel: the id that create_decision returned."
+  - name: reason
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Reason
+    human_description:
+      en_US: "Why the decision is cancelled, at most 500 characters, e.g. Duplicate of an earlier decision."
+    llm_description: "A short reason people will see, at most 500 characters, e.g. 'Duplicate of an earlier decision'."
+extra:
+  python:
+    source: tools/cancel_decision.py

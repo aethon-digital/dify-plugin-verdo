@@ -1,0 +1,49 @@
+identity:
+  name: edit_decision
+  author: aethon-digital
+  label:
+    en_US: Edit Decision
+description:
+  human:
+    en_US: "Change the question, description or options of a draft or active decision that this API key created. Changing the content clears the votes cast so far."
+  llm: "Use only when the user asks to correct a decision this API key opened, for example a typo or a missing option. Changes the question, description or options; send only what changes. Any content change clears the votes already cast, so people vote again. It never decides or picks an option."
+parameters:
+  - name: decision_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Decision ID
+    human_description:
+      en_US: "The decision's ID, e.g. 3f1e2d4c-5b6a-4789-8a1b-2c3d4e5f6a7b."
+    llm_description: "The ID of the decision to change: the id that create_decision returned."
+  - name: question
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Question
+    human_description:
+      en_US: "The new question, at most 140 characters."
+    llm_description: "The corrected question, at most 140 characters. Omit to keep the current one."
+  - name: description
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Description
+    human_description:
+      en_US: "New context shown with the question, e.g. The vendor raised the price by 8%."
+    llm_description: "New context shown with the question. Omit to keep the current one."
+  - name: options
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Options
+    human_description:
+      en_US: "The full new list of 2 to 10 answers, one per line or comma-separated. Replaces all current options."
+    llm_description: "The complete new list of 2 to 10 answers, one per line. It replaces every current option, so include the ones to keep. Omit to keep the current options."
+extra:
+  python:
+    source: tools/edit_decision.py

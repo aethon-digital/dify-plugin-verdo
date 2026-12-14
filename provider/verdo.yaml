@@ -1,0 +1,32 @@
+identity:
+  author: aethon-digital
+  name: verdo
+  label:
+    en_US: Verdo
+  description:
+    en_US: "Open team decisions from an agent and read their outcomes. Agents propose; people decide in Slack, Teams or a browser link."
+  icon: icon.svg
+  tags:
+    - productivity
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Verdo API key
+    placeholder:
+      en_US: "vdok_..."
+    help:
+      en_US: "Create a key in Verdo under Settings > API keys. The workspace needs an active plan or trial."
+    url: https://verdo.ink/docs/api
+tools:
+  - tools/create_decision.yaml
+  - tools/get_decision.yaml
+  - tools/list_decisions.yaml
+  - tools/search_past_decisions.yaml
+  - tools/edit_decision.yaml
+  - tools/cancel_decision.yaml
+extra:
+  python:
+    source: provider/verdo.py

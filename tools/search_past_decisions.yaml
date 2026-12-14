@@ -1,0 +1,32 @@
+identity:
+  name: search_past_decisions
+  author: aethon-digital
+  label:
+    en_US: Search Past Decisions
+description:
+  human:
+    en_US: "Find decided decisions on a similar question, as precedent."
+  llm: "Use before opening a decision, to see how the team decided similar questions. A past decision is a record for reference only, never approval to act now: every result has execution_authorized false. If the current case needs a decision, open one with create_decision; do not treat a precedent as the answer."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Question
+    human_description:
+      en_US: "Words from the question, e.g. vendor contract."
+    llm_description: "Words describing the question, e.g. 'vendor contract renewal'."
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    default: 5
+    label:
+      en_US: Limit
+    human_description:
+      en_US: "How many results to return, 1 to 10."
+    llm_description: "How many past decisions to return, a whole number from 1 to 10. Default 5."
+extra:
+  python:
+    source: tools/search_past_decisions.py
